@@ -1,0 +1,13 @@
+interface:
+  display_name: "Product Atlas · 产品功能图谱"
+  short_description: 按用户操作拆分产品功能，逐状态截图并生成可检索的图册与覆盖清单
+  default_prompt: 使用 $product-atlas 拆分这个产品的全部可见功能，逐项截取桌面和移动端的关键状态，生成图册并列出遗漏。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title><!--title--> · 功能图册</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 4vw 6vw;max-width:1620px;background:#f5f6f8;color:#172841;font:15px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header{padding:38px 0 16px}h1{font-size:clamp(25px,4vw,40px);line-height:1.15;margin:0 0 14px}h2{font-size:18px;margin:7px 0 1px}p{margin:6px 0}strong{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:19px;margin-top:20px}strong span{display:inline-block;max-width:100%}
+small,code,header p,output{color:#56677d}nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0 20px;background:#f5f6f8}input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccd4e0;background:white;color:inherit;min-width:0;max-width:100%}input{flex:1 1 240px}
+main{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,375px),1fr));align-items:start}
+article{background:white;padding:19px;border-radius:13px;border:1px solid #e0e4eb}b{float:right;color:#99450f}[data-status=verified] b,.note{color:#006b56}button{background:#eef1f6;width:100%;border:none;border-radius:6px;padding:0;cursor:zoom-in;margin:15px 0 10px}img{width:100%;height:clamp(200px,20vw,340px);object-fit:contain;display:block}
+dialog{border:none;border-radius:10px;max-width:96vw;max-height:96vh;padding:10px}dialog::backdrop{background:#102031cd}dialog img{height:auto;max-height:84vh;width:auto;max-width:91vw}dialog img{cursor:zoom-in}dialog img.zoom{max-width:none;max-height:none;cursor:zoom-out}dialog button{cursor:pointer;font:inherit;margin:5px auto;padding:7px}code{font-size:11px}
+</style>
+<header><!--heading--></header>
+<nav><input type="search" aria-label="查找功能" placeholder="搜索功能、动作或截图编号"><!--filters--><output aria-live="polite"></output></nav>
+<main><!--cards--></main>
+<dialog><form method="dialog"><button>关闭 · Esc</button></form><img alt="截图预览"></dialog>
+<script>
+const input=document.querySelector('input'), selectors=[...document.querySelectorAll('select')], cards=[...document.querySelectorAll('article')], modal=document.querySelector('dialog');
+function filter(){
+ const q=input.value.trim().toLowerCase();
+ let count=0;
+ for(const c of cards){
+   c.hidden=!c.textContent.toLowerCase().includes(q)||selectors.some(s=>s.value && c.dataset[s.dataset.key]!==s.value);
+   if(!c.hidden)count++;
+ }
+ document.querySelector('output').textContent=count+' / '+cards.length+' 项';
+}
+document.querySelector('nav').addEventListener('input',filter);
+document.querySelector('main').addEventListener('click',e=>{
+ const img=e.target.closest('button')?.querySelector('img');
+ if(img){modal.querySelector('img').src=img.src;modal.showModal()}
+});
+const preview=modal.querySelector('img');
+preview.addEventListener('click',()=>preview.classList.toggle('zoom'));
+modal.addEventListener('close',()=>{preview.classList.remove('zoom');modal.scrollTo(0,0)});
+filter();
+</script></html>

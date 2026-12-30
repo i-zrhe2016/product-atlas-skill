@@ -1,0 +1,29 @@
+{
+  "product": "示例工作台",
+  "scope": "测试环境 · 普通用户 · 简体中文 · 浅色 · 合成数据 · 依据侧栏与工作台工具栏",
+  "build": "demo-1",
+  "date": "2026-12-30",
+  "views": {"desktop": [1440, 900], "mobile": [390, 844]},
+  "features": [
+    {
+      "id": "F001", "module": "行情", "page": "工作台", "feature": "切换周期",
+      "entry": "工作台 → 图表工具栏 → 周期",
+      "states": [
+        {"key": "open", "action": "展开周期菜单", "expect": "菜单可见，当前选中 1m"},
+        {"key": "applied", "action": "选择 5m", "expect": "菜单收起，标题显示 5m，图表绘制完成"}
+      ]
+    },
+    {
+      "id": "F002", "module": "项目", "page": "列表", "feature": "删除项目",
+      "entry": "项目列表 → 更多 → 删除",
+      "states": [
+        {"key": "confirm", "action": "打开确认框，截图后取消", "expect": "显示目标名称和取消操作"},
+        {"key": "deleted", "action": "确认删除", "expect": "目标从列表消失",
+         "exceptions": {
+           "desktop": {"status": "blocked", "reason": "缺少获准删除的临时项目"},
+           "mobile": {"status": "blocked", "reason": "缺少获准删除的临时项目"}
+         }}
+      ]
+    }
+  ]
+}
